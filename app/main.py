@@ -10,7 +10,8 @@ from pydantic import BaseModel, Field
 from sentence_transformers import SentenceTransformer
 from .db import connect, set_identity
 from .security import authenticate, token_for, current_user, require_admin, hash_password
-
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 load_dotenv()
 MODEL_NAME = os.getenv('EMBEDDING_MODEL','sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')
@@ -69,6 +70,15 @@ def split_text(text: str, size: int=1100, overlap: int=150):
         return []
     return [text[i:i+size] for i in range(0,len(text),size-overlap) if text[i:i+size]]
 
+
+
+@app.get("/studio", include_in_schema=False)
+def studio():
+    return FileResponse(
+        Path(__file__).parent / "static" / "portfolio.html"
+    )
+
+
 @app.post('/documents',status_code=201)
 async def upload(file: UploadFile=File(...), admin=Depends(require_admin)):
     if not file.filename or not file.filename.lower().endswith('.pdf'):
@@ -98,6 +108,10 @@ async def upload(file: UploadFile=File(...), admin=Depends(require_admin)):
             conn.execute('INSERT INTO chunks(document_id,chunk_index,content,embedding,metadata) VALUES (%s,%s,%s,%s,%s::jsonb)',
                          (doc_id,index,text,vector,json.dumps({'page':page})))
     return {'document_id':doc_id,'chunks':len(pieces),'filename':file.filename}
+
+from .portfolio import register_portfolio
+
+register_portfolio(app, embed)
 
 @app.get('/documents')
 def list_documents(user=Depends(current_user)):
