@@ -4,10 +4,13 @@ import urllib.request
 import pymupdf
 from dotenv import load_dotenv
 from fastapi import FastAPI, Depends, File, UploadFile, HTTPException
+from .ui import register_ui
+
 from pydantic import BaseModel, Field
 from sentence_transformers import SentenceTransformer
 from .db import connect, set_identity
 from .security import authenticate, token_for, current_user, require_admin, hash_password
+
 
 load_dotenv()
 MODEL_NAME = os.getenv('EMBEDDING_MODEL','sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')
@@ -20,6 +23,7 @@ def embed(texts):
     return _model.encode(texts, normalize_embeddings=True)
 
 app = FastAPI(title='Permission-aware RAG Starter', version='0.1.0')
+register_ui(app)
 
 class Login(BaseModel):
     username: str
