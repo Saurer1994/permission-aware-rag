@@ -6,9 +6,7 @@ Dieses lokale Portfolio-Projekt zeigt, wie aus PDF-Dokumenten durch Textextrakti
 
 > **Projektstatus:** Die Anwendung bietet semantische Suche und Embedding-Analyse, aber **keine generierten LLM-Antworten**. Claude und Ollama sind für den aktuellen Funktionsumfang nicht erforderlich. Eine spätere RAG-Erweiterung ist möglich.
 
-## Funktionen und Screenshots
-
-**Hinweis zu den Bildern:** Die folgenden Bildverknüpfungen sind vorbereitet. Die tatsächlichen Screenshots deiner lokal laufenden Anwendung sind noch nicht Bestandteil dieser README-Datei. Erstelle sie mit synthetischen Testdaten und speichere sie unter `docs/screenshots/` mit den angegebenen Namen. Erst danach werden sie auf GitHub angezeigt. Keine Passwörter, Tokens oder vertraulichen Dokumente abbilden.
+## Funktionen
 
 ### 1. Dashboard und Systemkennzahlen
 
@@ -31,7 +29,6 @@ Administratoren können PDFs hochladen und löschen. Berechtigte Benutzer könne
 - Speicherung von Text, Embeddings und JSONB-Metadaten
 - Dokumentenliste unter Berücksichtigung der Leseberechtigungen
 
-![Dokumentenliste, PDF-Upload und Chunk Explorer](docs/screenshots/02-documents-chunks.png)
 
 ### 3. Berechtigungsverwaltung
 
@@ -42,7 +39,6 @@ Administratoren können Dokumente für einzelne Benutzer freigeben, Freigaben an
 - Keine Freigabe bedeutet standardmäßig keinen Lesezugriff für Reader
 - Prüfung im Backend und durch PostgreSQL Row-Level Security (RLS)
 
-![Berechtigungsverwaltung mit Testbenutzern](docs/screenshots/03-permissions.png)
 
 ### 4. Semantische Suche
 
@@ -54,8 +50,6 @@ Die Oberfläche zeigt:
 - Cosine Distance und Cosine Similarity
 - Suchdauer
 - Zuordnung der Treffer zu Dokumenten und Chunks
-
-![Semantische Suche mit Trefferliste und Ähnlichkeitswerten](docs/screenshots/04-semantic-search.png)
 
 ### 5. Embedding Explorer
 
@@ -69,13 +63,10 @@ Der Embedding Explorer macht die numerische Funktionsweise der semantischen Such
 
 **Wichtig:** Einzelne Embedding-Dimensionen sind keine direkt benannten Themen oder Eigenschaften. Cosine Similarity ist außerdem keine kalibrierte Wahrscheinlichkeit für eine korrekte Antwort.
 
-![Embedding Explorer mit Query-Vektor und Dokument-Vektoren](docs/screenshots/05-embedding-explorer.png)
 
 ### 6. Login und benutzerspezifische Ansichten
 
 Die Anmeldung erfolgt mit Benutzername und Passwort. Nach erfolgreicher Authentifizierung stellt das Backend einen signierten, zeitlich begrenzten JWT aus. Die Oberfläche blendet administrative Funktionen für Reader aus. Entscheidend für die Sicherheit sind jedoch die Prüfungen in FastAPI und PostgreSQL.
-
-![Login-Oberfläche des Semantic Intelligence Studio](docs/screenshots/06-login.png)
 
 ---
 
