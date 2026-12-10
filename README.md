@@ -1,4 +1,4 @@
-# Semantic Intelligence Studio
+# RAG Portfolio
 
 **Eine erklärbare, berechtigungsbasierte Plattform für die semantische Suche in PDF-Dokumenten.**
 
