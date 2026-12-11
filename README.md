@@ -4,8 +4,6 @@
 
 Dieses lokale Portfolio-Projekt zeigt, wie aus PDF-Dokumenten durch Textextraktion, Chunking und Embeddings eine durchsuchbare Wissensbasis entsteht. Eine Weboberfläche mit HTML, CSS und JavaScript ermöglicht die Verwaltung von Dokumenten und Zugriffsrechten sowie die Untersuchung von Suchtreffern und ihren numerischen Vektoren. Das Backend verwendet Python/FastAPI und PostgreSQL mit pgvector.
 
-> **Projektstatus:** Die Anwendung bietet semantische Suche und Embedding-Analyse, aber **keine generierten LLM-Antworten**. Claude und Ollama sind für den aktuellen Funktionsumfang nicht erforderlich. Eine spätere RAG-Erweiterung ist möglich.
-
 ## Funktionen
 
 ### 1. Dashboard und Systemkennzahlen
